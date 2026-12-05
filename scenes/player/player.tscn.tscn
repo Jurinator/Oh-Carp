@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://bmmbot7c0ruk8"]
+
+[node name="Player_tscn" type="Node3D"]
