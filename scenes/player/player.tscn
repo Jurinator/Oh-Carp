@@ -1,3 +1,16 @@
-[gd_scene format=3 uid="uid://brgwnqu0gj7rk"]
+[gd_scene load_steps=3 format=3 uid="uid://brgwnqu0gj7rk"]
 
-[node name="Player" type="Node3D"]
+[ext_resource type="Script" path="res://scripts/player/movement.cs" id="1_bvkmw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oj1t8"]
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("cam")]
+script = ExtResource("1_bvkmw")
+cam = NodePath("Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 1.8, 0)
+shape = SubResource("CapsuleShape3D_oj1t8")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)

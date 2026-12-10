@@ -12,8 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://c5hmlb77p211" path="res://assets/materials/terrain/Rock/Rock060_2K-JPG_Color.jpg" id="10_toqbf"]
 [ext_resource type="Texture2D" uid="uid://dr46cia47xn8e" path="res://assets/materials/terrain/Rock/Rock060_2K-JPG_Displacement.jpg" id="11_uliku"]
 [ext_resource type="Texture2D" uid="uid://dxrjcsxwheidg" path="res://assets/materials/terrain/Rock/Rock060_2K-JPG_NormalGL.jpg" id="12_8ibcv"]
-[ext_resource type="Script" path="res://scripts/player/testcam.gd" id="13_7igfw"]
 [ext_resource type="Texture2D" uid="uid://bufxonqrv0bdh" path="res://assets/shaders/HDR/EveningSkyHDRI048B_4K_HDR.exr" id="14_313ls"]
+[ext_resource type="PackedScene" uid="uid://brgwnqu0gj7rk" path="res://scenes/player/player.tscn" id="15_hhfd0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qaqx5"]
 render_priority = 0
@@ -24,7 +24,7 @@ shader_parameter/tint_grass = Color(1, 1, 1, 1)
 shader_parameter/tint_dirt = Color(1, 1, 1, 1)
 shader_parameter/tint_rock = Color(1, 1, 1, 1)
 shader_parameter/tex_scale = 0.3
-shader_parameter/rock_scale = 0.01
+shader_parameter/rock_scale = 0.15
 shader_parameter/blend_depth = 0.15
 shader_parameter/slope_start = 0.35
 shader_parameter/slope_end = 0.6
@@ -50,6 +50,7 @@ sky_material = SubResource("PanoramaSkyMaterial_wvsjk")
 
 [sub_resource type="Environment" id="Environment_2cowb"]
 background_mode = 2
+background_energy_multiplier = 2.0
 sky = SubResource("Sky_aurln")
 ambient_light_source = 3
 reflected_light_source = 2
@@ -65,8 +66,8 @@ material_override = SubResource("ShaderMaterial_qaqx5")
 visible = false
 shape = SubResource("ConcavePolygonShape3D_dqjxp")
 
-[node name="TESTCAM" type="Camera3D" parent="." index="1"]
-script = ExtResource("13_7igfw")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="2"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="1"]
 environment = SubResource("Environment_2cowb")
+
+[node name="Player" parent="." index="2" instance=ExtResource("15_hhfd0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130.611, 151.965, -307.642)
