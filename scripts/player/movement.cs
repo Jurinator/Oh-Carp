@@ -69,7 +69,7 @@ public partial class movement : CharacterBody3D
 
 		if (Input.IsActionPressed("Sprint"))
 		{
-			Speed = 10f;
+			Speed = 7f;
 		}
 		else
 		{

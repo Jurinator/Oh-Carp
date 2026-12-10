@@ -58,3 +58,18 @@ Sprint={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194325,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2
+
+[shader_globals]
+
+grass_color={
+"type": "color",
+"value": Color(0.0571567, 0.13, 0.0234, 1)
+}
+grass_tip_color={
+"type": "color",
+"value": Color(0.0723652, 0.154196, 0.0320605, 1)
+}
